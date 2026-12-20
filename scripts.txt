@@ -1,1 +1,6 @@
-Python tip. Use f-strings to put variables inside text. Write f, then quotes, then curly braces around your variable. It is faster and cleaner than plus signs. Try it today.
+BAD: i = 0\nfor x in items:\n    print(i, x)\n    i += 1
+A: I print the position and the item of a list, but my code looks so long.
+B: That is a common mistake. Python has enumerate for exactly this.
+GOOD: for i, x in enumerate(items):\n    print(i, x)
+B: Look. Enumerate gives you the index and the item together, in one line.
+A: Wow, that is so much cleaner. Thank you!
