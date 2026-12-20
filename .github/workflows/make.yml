@@ -1,4 +1,4 @@
-name: Make reel
+name: Make reels
 on: workflow_dispatch
 jobs:
   make:
@@ -8,9 +8,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install edge-tts pillow
-      - run: python make_reel.py
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng
+          pip install edge-tts pillow
+      - name: Make the reels
+        run: python make_reel.py
       - uses: actions/upload-artifact@v4
         with:
-          name: reel
-          path: out/reel.mp4
+          name: reels
+          path: out/*.mp4
