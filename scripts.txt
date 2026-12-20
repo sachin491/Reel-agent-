@@ -1,1 +1,1 @@
-Python tip: use f-strings
+Python tip. Use f-strings to put variables inside text. Write f, then quotes, then curly braces around your variable. It is faster and cleaner than plus signs. Try it today.
